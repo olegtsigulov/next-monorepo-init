@@ -1,20 +1,10 @@
-/**
- * Get the base URL for API calls.
- * - Client-side: uses window.location.origin for same-origin requests
- * - Server-side: uses NEXT_PUBLIC_API_URL from environment
- * - Fallback: empty string for relative URLs in development
- */
-const getApiBaseUrl = (): string => {
-  // Client-side: use current origin
-  if (typeof window !== "undefined") {
-    return window.location.origin;
-  }
-  
-  // Server-side: use environment variable or empty string for relative URLs
-  return process.env.NEXT_PUBLIC_API_URL || "";
-};
+import { config } from "@performo/config";
 
-const apiBaseUrl = getApiBaseUrl();
+/**
+ * Base URL for API calls from @performo/config.
+ * Uses NEXT_PUBLIC_API_URL from environment or defaults to http://localhost:3000
+ */
+const apiBaseUrl = config.app.baseUrl;
 
 /**
  * Performs API calls against the backend with optional auth token.
