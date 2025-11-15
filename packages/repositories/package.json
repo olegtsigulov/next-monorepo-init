@@ -1,0 +1,21 @@
+{
+  "name": "@performo/repositories",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@performo/database": "workspace:*"
+  },
+  "devDependencies": {
+    "@performo/typescript-config": "workspace:*",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

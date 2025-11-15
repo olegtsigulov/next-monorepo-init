@@ -1,0 +1,23 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "lint": {
+      "cache": true,
+      "dependsOn": ["^lint"]
+    },
+    "test": {
+      "cache": true,
+      "dependsOn": ["^test"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["apps/*/.next/**", "packages/**/dist/**"]
+    },
+    "dev": {
+      "cache": false
+    },
+    "format": {
+      "cache": false
+    }
+  }
+}

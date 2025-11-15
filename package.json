@@ -1,0 +1,27 @@
+{
+  "name": "performo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Performo.tech monorepo with Next.js applications and shared packages.",
+  "packageManager": "pnpm@10.22.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "drizzle:migrate": "pnpm --filter @performo/database db:migrate:run",
+    "drizzle:generate": "pnpm --filter @performo/database db:generate",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.3",
+    "@types/node": "^24.6.2",
+    "@vitest/coverage-v8": "^3.2.4",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "turbo": "^2.5.8",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

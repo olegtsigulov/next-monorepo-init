@@ -1,0 +1,51 @@
+{
+  "name": "@performo/database",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:migrate:run": "tsx src/migrate.ts",
+    "db:studio": "drizzle-kit studio"
+  },
+  "imports": {
+    "#*": {
+        "types": "./src/*",
+        "default": "./dist/*"
+    }
+},
+"exports": {
+    ".": {
+        "types": "./src/index.ts",
+        "default": "./dist/index.js"
+    },
+    "./drizzle-orm": {
+        "types": "./src/drizzle-orm.ts",
+        "default": "./dist/drizzle-orm.js"
+    },
+    "./client": {
+        "types": "./src/client.ts",
+        "default": "./dist/client.js"
+    }
+},
+  "dependencies": {
+    "@performo/config": "workspace:*",
+    "drizzle-kit": "^0.31.5",
+    "drizzle-orm": "^0.43.1",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.2",
+    "vitest": "^1.4.0"
+  }
+}

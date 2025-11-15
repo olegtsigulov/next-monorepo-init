@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+ignoredBuiltDependencies:
+  - '@biomejs/biome'
+  - es5-ext
+  - esbuild
+  - sharp
